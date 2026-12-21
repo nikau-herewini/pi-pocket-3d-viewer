@@ -7,8 +7,8 @@ import {
     publishModelPreview,
     readModelPreview,
     validateGlb,
-} from "../model-preview/store.ts";
-import { checkModelPreview } from "../model-preview/data.js";
+} from "../3d-viewer/store.ts";
+import { checkModelPreview } from "../3d-viewer/data.js";
 
 function glb(fields: object, bin?: Buffer): Buffer {
     const json = Buffer.from(JSON.stringify({ asset: { version: "2.0" }, ...fields }));
@@ -32,7 +32,7 @@ function glb(fields: object, bin?: Buffer): Buffer {
 }
 
 test("publishes, validates, and reads content-addressed GLBs per conversation", async () => {
-    const dataDir = mkdtempSync(join(tmpdir(), "pocket-model-preview-"));
+    const dataDir = mkdtempSync(join(tmpdir(), "pi-pocket-3d-viewer-"));
 
     try {
         const model = glb({ scenes: [{}] });
@@ -44,7 +44,7 @@ test("publishes, validates, and reads content-addressed GLBs per conversation", 
         assert.equal(await readModelPreview(dataDir, 7, "not-a-sha"), undefined);
 
         // Tampered file fails content-hash verification.
-        const stored = join(dataDir, "x.model-previews", "7", `${token}.glb`);
+        const stored = join(dataDir, "x.3d-viewer", "7", `${token}.glb`);
 
         writeFileSync(stored, glb({ scenes: [{ name: "tampered" }] }));
         assert.equal(await readModelPreview(dataDir, 7, token), undefined);

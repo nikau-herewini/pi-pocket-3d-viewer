@@ -71,7 +71,7 @@ async function storageDir(
         throw new Error("Invalid model preview conversation.");
     }
 
-    const root = join(await realpath(dataDir), "x.model-previews", number);
+    const root = join(await realpath(dataDir), "x.3d-viewer", number);
 
     if (create) {
         await mkdir(root, { recursive: true, mode: 0o700 });

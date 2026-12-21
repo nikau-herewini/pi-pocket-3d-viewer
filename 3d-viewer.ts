@@ -7,7 +7,7 @@ import { open } from "node:fs/promises";
 import { isAbsolute, resolve } from "node:path";
 import { defineExtension, defineTool } from "@earendil-works/pi-durable";
 import { obj, opt, str } from "@earendil-works/pi-schema";
-import { MAX_BYTES, publishModelPreview, readModelPreview } from "./model-preview/store.ts";
+import { MAX_BYTES, publishModelPreview, readModelPreview } from "./3d-viewer/store.ts";
 
 async function readBoundedFile(path: string, limit: number): Promise<Buffer> {
     const file = await open(path, constants.O_RDONLY);
@@ -75,7 +75,7 @@ export default function createModelPreview(host: PocketHost, web?: PocketWeb) {
         publishModelPreview(host.dataDir, conversationId, model);
 
     web?.provide(Object.freeze({ api: 1, publish }));
-    web?.client("model-preview", { access: "view" });
+    web?.client("3d-viewer", { access: "view" });
     web?.route(
         "GET",
         "files/:conversation/:id",
@@ -140,7 +140,7 @@ export default function createModelPreview(host: PocketHost, web?: PocketWeb) {
     });
 
     return defineExtension({
-        name: "model-preview",
+        name: "3d-viewer",
         tools: [previewGlb],
     });
 }

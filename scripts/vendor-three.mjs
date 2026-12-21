@@ -3,7 +3,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const vendorDir = join(root, "model-preview", "vendor");
+const vendorDir = join(root, "3d-viewer", "vendor");
 const threeDir = join(root, "node_modules", "three");
 
 const files = [

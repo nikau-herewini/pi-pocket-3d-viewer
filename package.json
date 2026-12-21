@@ -1,12 +1,12 @@
 {
-    "name": "pocket-model-preview",
+    "name": "pi-pocket-3d-viewer",
     "version": "0.1.0",
     "private": true,
     "type": "module",
     "description": "Pi Pocket extension for private 3D GLB model previews in tool results",
     "license": "MIT",
     "scripts": {
-        "test": "node --test test/model-preview.test.ts",
+        "test": "node --test test/3d-viewer.test.ts",
         "vendor:three": "node scripts/vendor-three.mjs --copy"
     },
     "devDependencies": {

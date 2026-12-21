@@ -96,8 +96,8 @@ export default function setup(pocket) {
             };
         }, [preview?.conversationId, preview?.id]);
 
-        return html`<div class="model-preview-layout" data-no-swipe="1">
-            <div class="model-preview-stage">
+        return html`<div class="viewer-3d-layout" data-no-swipe="1">
+            <div class="viewer-3d-stage">
                 <canvas
                     ref=${canvas}
                     tabindex=${ready ? 0 : -1}
@@ -106,12 +106,12 @@ export default function setup(pocket) {
                 ></canvas>
                 ${
                     !ready &&
-                    html`<div class="model-preview-status" role=${error ? "alert" : "status"}>
+                    html`<div class="viewer-3d-status" role=${error ? "alert" : "status"}>
                         ${error ?? "Loading 3D model…"}
                     </div>`
                 }
             </div>
-            <footer class="model-preview-bar model-preview-footer">
+            <footer class="viewer-3d-bar viewer-3d-footer">
                 ${
                     ready &&
                     html`<p>
